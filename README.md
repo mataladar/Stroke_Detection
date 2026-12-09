@@ -7,7 +7,7 @@
 *CSC 6740 Data Mining · Georgia State University · Fall 2026 · Máté Dort*
 
 [![Report](https://img.shields.io/badge/📄_Report-PDF-blue)](stroke_report.pdf)
-[![Live demo](https://img.shields.io/badge/🌐_Live_demo-Vercel-black)](https://strokedetection-2xn9urlry-mate-dorts-projects.vercel.app/)
+[![Live demo](https://img.shields.io/badge/🌐_Live_demo-Vercel-black)](https://strokedetection.vercel.app)
 [![Code](https://img.shields.io/badge/📓_Code-Jupyter-orange)](stroke_code.ipynb)
 ![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-F7931E?logo=scikitlearn&logoColor=white)
@@ -110,7 +110,7 @@ Run the notebook from the repository root so the `data/` paths work. The nested 
 
 [`web_app/index.html`](web_app/index.html) re-implements the final logistic regression in JavaScript. It uses the same weights and preprocessing constants as the notebook, and needs no server. Move the sliders, try the presets, and see which features push the score up or down.
 
-**Live:** https://strokedetection-2xn9urlry-mate-dorts-projects.vercel.app/
+**Live:** https://strokedetection.vercel.app
 
 *Educational demo only, not medical advice. The output is a ranking score, not a probability.*
 
