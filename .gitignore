@@ -1,1 +1,7 @@
-Mining_Stroke_Risk_Presenter_Notes
+# Jupyter / OS / Office clutter
+.ipynb_checkpoints/
+.DS_Store
+~$*
+
+# not part of the public repo
+*Presenter_Notes*
