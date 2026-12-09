@@ -7,7 +7,7 @@
 *CSC 6740 Data Mining · Georgia State University · Fall 2026 · Máté Dort*
 
 [![Report](https://img.shields.io/badge/📄_Report-PDF-blue)](stroke_report.pdf)
-[![Live demo](https://img.shields.io/badge/🌐_Live_demo-Vercel-black)](https://stroke-risk-web-app.vercel.app)
+[![Live demo](https://img.shields.io/badge/🌐_Live_demo-Vercel-black)](https://strokedetection-2xn9urlry-mate-dorts-projects.vercel.app/)
 [![Code](https://img.shields.io/badge/📓_Code-Jupyter-orange)](stroke_code.ipynb)
 ![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-F7931E?logo=scikitlearn&logoColor=white)
