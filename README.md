@@ -110,7 +110,7 @@ Run the notebook from the repository root so the `data/` paths work. The nested 
 
 [`web_app/index.html`](web_app/index.html) re-implements the final logistic regression in JavaScript. It uses the same weights and preprocessing constants as the notebook, and needs no server. Move the sliders, try the presets, and see which features push the score up or down.
 
-**Live:** https://stroke-risk-web-app.vercel.app
+**Live:** https://strokedetection-2xn9urlry-mate-dorts-projects.vercel.app/
 
 *Educational demo only, not medical advice. The output is a ranking score, not a probability.*
 
