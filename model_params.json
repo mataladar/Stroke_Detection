@@ -1,0 +1,33 @@
+{
+ "median": {
+  "glucose": 91.89,
+  "bmi": 28.1
+ },
+ "logMean": {
+  "glucose": 4.591652917367231,
+  "bmi": 3.3277008124271106
+ },
+ "logStd": {
+  "glucose": 0.3580870562635349,
+  "bmi": 0.2588601686088035
+ },
+ "ageMean": 43.259368730119895,
+ "ageStd": 22.639473103315016,
+ "coef": {
+  "skewed__avg_glucose_level": 0.1691451036901294,
+  "skewed__bmi": 0.171478377235283,
+  "plain__age": 1.8581029740906028,
+  "binary__hypertension": 0.7266608022202183,
+  "binary__heart_disease": 0.14756920114830196,
+  "binary__bmi_missing": 1.7548419670807798,
+  "cat__work_type_Govt_job": -0.43405126351191003,
+  "cat__work_type_Private": -0.43696794933142413,
+  "cat__work_type_Self-employed": -0.7418428114714101,
+  "cat__work_type_children": 0.781719989193309,
+  "cat__smoking_status_Unknown": -0.3815559338232124,
+  "cat__smoking_status_formerly smoked": -0.1884258295177965,
+  "cat__smoking_status_never smoked": -0.35748912497249263,
+  "cat__smoking_status_smokes": 0.09632885319207393
+ },
+ "intercept": -0.8332061292116976
+}

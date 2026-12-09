@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stroke Risk Demo</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1c2230;--mute:#5d6678;--line:#e2e5eb;--blue:#2f6fdc;--warm:#e0702b;--green:#2e9a62}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:28px 16px 40px}
+h1{font-size:28px;margin:0 0 4px}.sub{color:var(--mute);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+.row{display:flex;gap:10px;align-items:center}input[type=range]{flex:1}
+.val{min-width:64px;text-align:right;font-variant-numeric:tabular-nums;color:var(--blue);font-weight:700}
+select{width:100%;padding:7px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+.chk{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px}.chk label{font-weight:500;margin:0;display:flex;gap:6px;align-items:center}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}button:hover{border-color:var(--blue);color:var(--blue)}
+.score{font-size:56px;font-weight:800;line-height:1;margin:6px 0}
+.verdict{display:inline-block;padding:4px 10px;border-radius:999px;font-weight:700;font-size:14px}
+.flag{background:#fdeadf;color:#a84b13}.ok{background:#e3f4ea;color:#1f6e45}
+.meter{position:relative;height:14px;background:linear-gradient(90deg,#e3f4ea,#fdeadf);border-radius:7px;margin:16px 0 4px}
+.dot{position:absolute;top:-4px;width:22px;height:22px;border-radius:50%;background:var(--ink);border:3px solid #fff;transform:translateX(-50%);transition:left .2s}
+.cut{position:absolute;top:-6px;height:26px;width:2px;background:var(--warm)}
+.scale{display:flex;justify-content:space-between;color:var(--mute);font-size:12px}
+.contrib{margin-top:14px}.cr{display:grid;grid-template-columns:130px 1fr 54px;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.track{position:relative;height:12px;background:#f0f2f5;border-radius:6px}.mid{position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:#b9c0cc}
+.b{position:absolute;top:0;height:12px;border-radius:6px}
+.note{color:var(--mute);font-size:13px;margin-top:14px}
+.foot{margin-top:18px;color:var(--mute);font-size:13px}
+</style></head><body><div class="wrap">
+<h1>Stroke Risk Demo</h1>
+<p class="sub">My CSC 6740 Data Mining project's final model, a logistic regression, running live in your browser. Move the sliders and watch the score change.</p>
+<div class="grid">
+<div class="card">
+<div class="presets"><button data-p="young">Young &amp; healthy</button><button data-p="older">Older, normal glucose</button><button data-p="gluc">Older, high glucose</button><button data-p="nobmi">Older, no BMI recorded</button></div>
+<label>Age</label><div class="row"><input id="age" type="range" min="1" max="82" value="55"><span class="val" id="agev"></span></div>
+<label>Average glucose (mg/dL)</label><div class="row"><input id="glu" type="range" min="55" max="272" value="95"><span class="val" id="gluv"></span></div>
+<label>BMI</label><div class="row"><input id="bmi" type="range" min="12" max="60" step="0.5" value="28"><span class="val" id="bmiv"></span></div>
+<div class="chk"><label><input type="checkbox" id="nobmi"> BMI not recorded</label><label><input type="checkbox" id="hyp"> Hypertension</label><label><input type="checkbox" id="hd"> Heart disease</label></div>
+<label>Work type</label><select id="work"><option value="Private">Private</option><option value="Self-employed">Self-employed</option><option value="Govt_job">Government job</option><option value="children">Child / never worked</option></select>
+<label>Smoking</label><select id="smoke"><option value="never smoked">Never smoked</option><option value="formerly smoked">Formerly smoked</option><option value="smokes">Smokes</option><option value="Unknown">Unknown</option></select>
+</div>
+<div class="card">
+<div style="color:var(--mute);font-weight:600;font-size:14px">MODEL RISK SCORE</div>
+<div class="score" id="score">–</div><span class="verdict" id="verdict"></span>
+<div class="meter"><div class="cut" style="left:50%"></div><div class="dot" id="dot"></div></div>
+<div class="scale"><span>0</span><span style="color:var(--warm)">cutoff 0.5</span><span>1</span></div>
+<div class="contrib" id="contrib"></div>
+<p class="note">Bars show what pushes this patient's score up (orange) or down (green) compared with an average patient.</p>
+</div></div>
+<p class="foot"><b>How to read it.</b> The model was trained with extra weight on stroke patients (each stroke counted about 20×), so this is a <i>ranking score</i>, not the real chance of a stroke. Above the 0.5 cutoff the patient is flagged for a closer look. On my locked test set this rule caught 40 of 50 strokes; on 38,280 patients the model had never seen, it caught 85%.<br><b>Educational demo only: not medical advice.</b> Data: Kaggle Stroke Prediction Dataset (5,110 patients). Máté Dort, Georgia State University.</p>
+</div>
+<script>
+const P={"median": {"glucose": 91.89, "bmi": 28.1}, "logMean": {"glucose": 4.591652917367231, "bmi": 3.3277008124271106}, "logStd": {"glucose": 0.3580870562635349, "bmi": 0.2588601686088035}, "ageMean": 43.259368730119895, "ageStd": 22.639473103315016, "coef": {"skewed__avg_glucose_level": 0.1691451036901294, "skewed__bmi": 0.171478377235283, "plain__age": 1.8581029740906028, "binary__hypertension": 0.7266608022202183, "binary__heart_disease": 0.14756920114830196, "binary__bmi_missing": 1.7548419670807798, "cat__work_type_Govt_job": -0.43405126351191003, "cat__work_type_Private": -0.43696794933142413, "cat__work_type_Self-employed": -0.7418428114714101, "cat__work_type_children": 0.781719989193309, "cat__smoking_status_Unknown": -0.3815559338232124, "cat__smoking_status_formerly smoked": -0.1884258295177965, "cat__smoking_status_never smoked": -0.35748912497249263, "cat__smoking_status_smokes": 0.09632885319207393}, "intercept": -0.8332061292116976, "cats": {"work_type": ["Govt_job", "Private", "Self-employed", "children"], "smoking_status": ["Unknown", "formerly smoked", "never smoked", "smokes"]}};
+const $=id=>document.getElementById(id);
+const presets={young:{age:25,glu:85,bmi:23,nobmi:0,hyp:0,hd:0,work:"Private",smoke:"never smoked"},
+older:{age:70,glu:95,bmi:28,nobmi:0,hyp:0,hd:0,work:"Self-employed",smoke:"formerly smoked"},
+gluc:{age:70,glu:210,bmi:31,nobmi:0,hyp:1,hd:0,work:"Private",smoke:"formerly smoked"},
+nobmi:{age:72,glu:110,bmi:28,nobmi:1,hyp:0,hd:0,work:"Private",smoke:"never smoked"}};
+function terms(){const age=+$('age').value,glu=+$('glu').value,nob=$('nobmi').checked,bmi=nob?P.median.bmi:+$('bmi').value;
+const c=P.coef;const t=[];
+t.push(['Age',c['plain__age']*(age-P.ageMean)/P.ageStd]);
+t.push(['Glucose',c['skewed__avg_glucose_level']*(Math.log(glu)-P.logMean.glucose)/P.logStd.glucose]);
+t.push(['BMI',c['skewed__bmi']*(Math.log(bmi)-P.logMean.bmi)/P.logStd.bmi]);
+t.push(['BMI missing',nob?c['binary__bmi_missing']:0]);
+t.push(['Hypertension',$('hyp').checked?c['binary__hypertension']:0]);
+t.push(['Heart disease',$('hd').checked?c['binary__heart_disease']:0]);
+t.push(['Work type',c['cat__work_type_'+$('work').value]||0]);
+t.push(['Smoking',c['cat__smoking_status_'+$('smoke').value]||0]);
+return t}
+function upd(){$('agev').textContent=$('age').value;$('gluv').textContent=$('glu').value;$('bmiv').textContent=$('nobmi').checked?'–':$('bmi').value;$('bmi').disabled=$('nobmi').checked;
+const t=terms();const z=P.intercept+t.reduce((s,x)=>s+x[1],0);const p=1/(1+Math.exp(-z));
+$('score').textContent=p.toFixed(2);$('dot').style.left=(p*100)+'%';
+const v=$('verdict');if(p>=0.5){v.textContent='Flag for a closer look';v.className='verdict flag'}else{v.textContent='Below cutoff';v.className='verdict ok'}
+const mx=3;$('contrib').innerHTML=t.map(([n,w])=>{const W=Math.min(Math.abs(w)/mx,1)*50;const L=w>=0?50:50-W;const col=w>=0?'var(--warm)':'var(--green)';
+return `<div class="cr"><span>${n}</span><div class="track"><div class="mid"></div><div class="b" style="left:${L}%;width:${W}%;background:${col}"></div></div><span style="text-align:right;color:var(--mute)">${w>=0?'+':''}${w.toFixed(2)}</span></div>`}).join('')}
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',upd));
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const s=presets[b.dataset.p];$('age').value=s.age;$('glu').value=s.glu;$('bmi').value=s.bmi;$('nobmi').checked=!!s.nobmi;$('hyp').checked=!!s.hyp;$('hd').checked=!!s.hd;$('work').value=s.work;$('smoke').value=s.smoke;upd()});
+upd();
+</script></body></html>
